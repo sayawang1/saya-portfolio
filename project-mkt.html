@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精准营销平台 · saya</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">saya</div><div class="brand-sub">作品集 · Portfolio</div></div></div>
+    <div class="big-name">saya</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles" class="active"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="index.html#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© saya · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="viewbar">
+      <button class="active" onclick="showView('article')">📖 文章</button>
+      <button onclick="showView('demo')">🚀 在线演示</button>
+    </div>
+
+    <article class="article" id="article">
+      <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
+      <h1>精准营销平台：从配置化到 AI 创建活动，中间隔着什么</h1>
+      <p class="lede">营销活动最怕两件事：一是每次都从零配、研发排期跟不上；二是运营想让 AI 帮忙生成活动，却担心 AI 直接改库改出问题。这两个问题，其实可以用一套架构一起解。</p>
+      <hr class="divider">
+      <h2>一、背景：185 场活动背后的重复劳动</h2>
+      <p>营销侧的需求是高频且多变的：拉新、促活、复购、节日大促……每一场活动都要选客群、配权益、定渠道、接数据。如果每场都从零开始，运营会被配置工作淹没，研发也被排期拖死。</p>
+      <p>我做的第一件事，是把营销流程抽象成三个可配置模块；第二件事，是探索 AI 能不能参与创建——但不能让它碰生产数据。</p>
+
+      <h2>二、模块化：客群 × 权益 × 渠道</h2>
+      <p>把活动拆成三个可复用模块：</p>
+      <ul>
+        <li><strong>客群筛选</strong>：按标签、行为、RFM 圈人，规则可保存复用；</li>
+        <li><strong>权益策略</strong>：优惠券、积分、折扣的配置化组合；</li>
+        <li><strong>触达渠道</strong>：短信、push、站内信的统一编排。</li>
+      </ul>
+      <p>这套抽象的结果是 <strong>95% 的活动配置化上线</strong>，不需要研发写一行代码。</p>
+
+      <h2>三、AI 创建活动：四段接力，AI 只出草稿</h2>
+      <p>最新加的「AI 创建活动」模块，是这套平台的进阶。我坚持一个原则：<strong>AI 不直接管数据库</strong>。整个链路是四段接力：</p>
+      <blockquote>自然语言理解 → 规则引擎 → 平台能力 → 人工审核</blockquote>
+      <ol>
+        <li>运营用自然语言描述需求（"给沉睡用户发一张 50 元券"）；</li>
+        <li>AI 做意图识别与任务拆解，缺失要素标黄、不臆造；</li>
+        <li>调用平台工具：查客群标签、走规则引擎、匹配权益模块；</li>
+        <li>生成可编辑的配置草稿，人工确认与审批后才生效。</li>
+      </ol>
+      <p>这样既拿到了 AI 提效，又守住了"AI 不写库"的安全底线。演示里可以输入示例需求，完整看一遍从解析到草稿的 trace。</p>
+
+      <h2>四、技术决策与风险</h2>
+      <ul>
+        <li><strong>要素缺失不脑补</strong>：需求里没说的预算、时间，明确标出让人补，不让 AI 猜。</li>
+        <li><strong>工具调用可追溯</strong>：每一步调了什么、返回什么，全程 trace，出问题能定位。</li>
+        <li><strong>人工审批是硬门禁</strong>：草稿再合理，没有人工确认就不生效。</li>
+      </ul>
+
+      <h2>五、结果与价值</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">185 场</div><div class="lbl">累计活动</div></div>
+        <div class="metric"><div class="num">4495 万+</div><div class="lbl">覆盖人次</div></div>
+        <div class="metric"><div class="num">18.9 亿</div><div class="lbl">带动消费</div></div>
+        <div class="metric"><div class="num">95%</div><div class="lbl">配置化上线</div></div>
+      </div>
+      <p>配置化解决了"快"，AI 创建解决了"省"，而人工审核守住了"稳"——三者凑齐，营销平台才敢让 AI 真正进场。</p>
+      <div class="article-actions">
+        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
+        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=mkt" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
+      </div>
+      <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
+    </article>
+
+    <div class="demo-pane" id="demo">
+      <div class="demo-frame-wrap">
+        <div class="bar">
+          <span>🎯 精准营销平台 · 在线演示</span>
+          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=mkt" target="_blank" rel="noopener">↗ 新窗口打开</a>
+        </div>
+        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=mkt" title="🎯 精准营销平台演示" loading="lazy"></iframe>
+        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
