@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能客服与坐席辅助系统 · saya</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">saya</div><div class="brand-sub">作品集 · Portfolio</div></div></div>
+    <div class="big-name">saya</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles" class="active"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="index.html#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© saya · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="viewbar">
+      <button class="active" onclick="showView('article')">📖 文章</button>
+      <button onclick="showView('demo')">🚀 在线演示</button>
+    </div>
+
+    <article class="article" id="article">
+      <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
+      <h1>智能客服与坐席辅助系统：把人机边界做成可配置的三维开关</h1>
+      <p class="lede">客服场景里，AI 最容易出事的不是答不上来，而是该转人工时硬答、不该转时乱转。真正的难点是定义边界——什么情况 AI 自己处理，什么情况必须让人接。</p>
+      <hr class="divider">
+      <h2>一、背景：AI 客服的信任危机</h2>
+      <p>客服是强情绪、强风险的场景。用户带着火气来问续费失败，AI 一旦答非所问，反而火上浇油；涉及账单争议、投诉升级的问题，AI 更不该自作主张。所以智能客服的核心不是"模型多强"，而是<strong>怎么划清人和机器的边界</strong>。</p>
+      <p>我主导的这套系统包含两条链路：面向用户的智能客服，和面向坐席的智能辅助。前者解决"AI 能不能独立解决"，后者解决"人接手后怎么更快更准"。</p>
+
+      <h2>二、我的判断：边界不写死，做成三维可配置</h2>
+      <p>如果把转人工规则写死在代码里，业务一变就要改版本。我把它抽象成三个维度，后台可调：</p>
+      <blockquote>风险 × 置信度 × 情绪 —— 三维共同决定 AI 独立答、辅助答、还是转人工</blockquote>
+      <ul>
+        <li><strong>风险</strong>：涉及退款、投诉、合规的话题，直接转人工；</li>
+        <li><strong>置信度</strong>：RAG 检索置信度低于阈值，转人工；</li>
+        <li><strong>情绪</strong>：用户情绪激动（愤怒值超阈值），优先转人工或先安抚。</li>
+      </ul>
+
+      <h2>三、方案与技术决策</h2>
+      <h3>多模态 RAG + Agent 任务编排</h3>
+      <p>知识库覆盖云服务场景（ECS / 续费 / 账单 / 备案），多模态检索保证图文类问题也能命中。Agent 负责把"查账单 → 核对订单 → 给出解释"这类多步任务串起来，而不是单轮问答。</p>
+      <h3>坐席辅助：答案实时推荐</h3>
+      <p>人工坐席接手后，系统实时识别客户情绪（示例中 0.62 为激动）、推荐话术、生成服务总结，把"人接手"从重新了解上下文变成带着提示接着聊。</p>
+      <h3>质检闭环</h3>
+      <p>质检工作台对服务记录复核与违规标注，标注结果回流知识库和阈值配置，形成闭环。</p>
+
+      <h2>四、风险与边界</h2>
+      <ul>
+        <li><strong>阈值联动</strong>：后台改阈值，对话路由实时变化——这既是演示亮点，也是上线前必须反复验证的地方。</li>
+        <li><strong>知识时效</strong>：云服务产品迭代快，知识库更新机制必须跟上，否则 AI 会用旧政策回答。</li>
+        <li><strong>非官方声明</strong>：本演示不体现任何公司标识，数据全部脱敏。</li>
+      </ul>
+
+      <h2>五、结果与价值</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">-60%</div><div class="lbl">转人工率</div></div>
+        <div class="metric"><div class="num">-80%</div><div class="lbl">工单量</div></div>
+        <div class="metric"><div class="num">+5%</div><div class="lbl">增值收入</div></div>
+        <div class="metric"><div class="num">8 屏</div><div class="lbl">全链路演示</div></div>
+      </div>
+      <p>最核心的价值不是省了多少人力，而是<strong>把"人和机器的分工"从经验判断变成了可调参数</strong>——业务能自己调，不再依赖研发改代码。在线演示里有 8 个界面，从对话、坐席、知识管理到数据看板、质检，可以完整走一遍。</p>
+      <div class="article-actions">
+        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
+        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=cs" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
+      </div>
+      <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
+    </article>
+
+    <div class="demo-pane" id="demo">
+      <div class="demo-frame-wrap">
+        <div class="bar">
+          <span>🤖 智能客服与坐席辅助系统 · 在线演示</span>
+          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=cs" target="_blank" rel="noopener">↗ 新窗口打开</a>
+        </div>
+        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=cs" title="🤖 智能客服与坐席辅助系统演示" loading="lazy"></iframe>
+        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
