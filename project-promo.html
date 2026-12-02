@@ -26,10 +26,6 @@
   </aside>
 
   <main class="main">
-    <div class="viewbar">
-      <button class="active" onclick="showView('article')">📖 文章</button>
-      <button onclick="showView('demo')">🚀 在线演示</button>
-    </div>
 
     <article class="article" id="article">
       <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
@@ -69,25 +65,13 @@
       </div>
       <p>模板复用把运营从重复劳动里解放出来，而阻断式校验保证了"快"不会以"错"为代价——这两件事一起做，配置平台才真正可用。</p>
       <div class="article-actions">
-        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <button class="btn" disabled style="opacity:.5;cursor:not-allowed;">🛠 网页版演示制作中</button>
         <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
-        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=promo" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
       </div>
       <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
     </article>
 
-    <div class="demo-pane" id="demo">
-      <div class="demo-frame-wrap">
-        <div class="bar">
-          <span>🎁 云服务促销活动配置平台 · 在线演示</span>
-          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=promo" target="_blank" rel="noopener">↗ 新窗口打开</a>
-        </div>
-        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=promo" title="🎁 云服务促销活动配置平台演示" loading="lazy"></iframe>
-        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
-      </div>
-    </div>
-  </main>
+    </main>
 </div>
-<script src="assets/app.js"></script>
 </body>
 </html>
