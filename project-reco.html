@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推荐策略配置平台 · saya</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">saya</div><div class="brand-sub">作品集 · Portfolio</div></div></div>
+    <div class="big-name">saya</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles" class="active"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="index.html#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© saya · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="viewbar">
+      <button class="active" onclick="showView('article')">📖 文章</button>
+      <button onclick="showView('demo')">🚀 在线演示</button>
+    </div>
+
+    <!-- 文章视图 -->
+    <article class="article" id="article">
+      <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
+      <h1>推荐策略配置平台：金融推荐不是算法题，是平衡题</h1>
+      <p class="lede">当运营要可控、算法要个性、系统要兜底，三方诉求同时压在一个坑位上时，产品该怎么设计？答案不是选一个，而是把它们抽象成可配置的优先级。</p>
+      <hr class="divider">
+
+      <h2>一、背景：三方诉求打架</h2>
+      <p>金融场景的推荐和消费娱乐不一样。这里的每一次曝光都有合规和业务的双重约束：</p>
+      <ul>
+        <li><strong>运营要可控</strong>——重点产品必须按策略曝光，不能全交给算法；</li>
+        <li><strong>算法要个性</strong>——协同过滤确实能提升转化，不能不用；</li>
+        <li><strong>系统要兜底</strong>——任何情况下坑位都不能空着。</li>
+      </ul>
+      <p>如果把这三者写死在代码里，每次调整都要研发排期；如果全交给算法，运营就没有话语权。这是个典型的产品结构问题，不是模型精度问题。</p>
+
+      <h2>二、我的判断：不做一个"推荐算法"，做一个"策略配置平台"</h2>
+      <p>核心决策是把三方诉求<strong>抽象成三级优先级</strong>，让它们在同一坑位上按规则竞争，而不是各自为政：</p>
+      <blockquote>P1 人工强干预 &gt; P2 算法推荐 &gt; P3 全量兜底</blockquote>
+      <p>这个抽象的价值在于：运营、算法、工程三方第一次有了共同语言。改策略不再改代码，配置即生效。</p>
+
+      <h2>三、方案与流程</h2>
+      <h3>三维配置：坑位 × 客群 × 素材</h3>
+      <p>运营在后台选择投放坑位、定向客群标签、配置素材与跳转链接，一个策略单元就定义好了。</p>
+      <h3>权重竞争机制</h3>
+      <p>人工 / 算法 / 兜底三层按权重竞争同一坑位，权重越大优先级越高。P1 权重高时优先生效，P1 没配置就落到 P2，P2 无结果由 P3 兜底——坑位永不空窗。</p>
+      <h3>A/B 分流实验</h3>
+      <p>稳定哈希分流，同一个用户永远进同一组，支持按算法或客群维度做实验，避免分流抖动污染数据。</p>
+
+      <h2>四、技术决策与风险</h2>
+      <ul>
+        <li><strong>配置持久化</strong>：策略写回仓库，配置即发布，且可追溯历史版本——避免"谁改了策略"说不清。</li>
+        <li><strong>分流稳定性</strong>：用哈希而非随机，保证实验期间用户分组一致。</li>
+        <li><strong>兜底强校验</strong>：任何配置组合都必须能通过兜底出结果，这是上线前的硬门槛。</li>
+      </ul>
+
+      <h2>五、结果与价值</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">3 级</div><div class="lbl">策略优先级</div></div>
+        <div class="metric"><div class="num">3 维</div><div class="lbl">配置粒度</div></div>
+        <div class="metric"><div class="num">A/B</div><div class="lbl">稳定分流</div></div>
+        <div class="metric"><div class="num">0 空窗</div><div class="lbl">兜底保证</div></div>
+      </div>
+      <p>最直接的收益是<strong>运营自助化</strong>：策略调整从"提需求—排期—上线"变成后台配置即生效，响应从周级压到分钟级。</p>
+
+      <div class="article-actions">
+        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
+        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=reco" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
+      </div>
+      <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
+    </article>
+
+    <!-- 演示视图 -->
+    <div class="demo-pane" id="demo">
+      <div class="demo-frame-wrap">
+        <div class="bar">
+          <span>🧪 推荐策略配置平台 · 在线演示</span>
+          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=reco" target="_blank" rel="noopener">↗ 新窗口打开</a>
+        </div>
+        <iframe src="https://saya-pm-portfolio.streamlit.app/?goto=reco" title="推荐策略配置平台演示" loading="lazy"></iframe>
+        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
