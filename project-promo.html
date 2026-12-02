@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云服务促销活动配置平台 · saya</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">saya</div><div class="brand-sub">作品集 · Portfolio</div></div></div>
+    <div class="big-name">saya</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles" class="active"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="index.html#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© saya · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="viewbar">
+      <button class="active" onclick="showView('article')">📖 文章</button>
+      <button onclick="showView('demo')">🚀 在线演示</button>
+    </div>
+
+    <article class="article" id="article">
+      <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
+      <h1>云服务促销活动配置平台：让大促从「一次一配」变成「模板复用」</h1>
+      <p class="lede">大促活动的痛点从来不是「配不出来」，而是每次都从头配一遍、还要等研发排期。把活动抽象成模板 + 五步配置，运营自己就能上线——但前提是数据对接必须先是通的。</p>
+      <hr class="divider">
+      <h2>一、背景：每次大促都像重新造轮子</h2>
+      <p>促销活动的配置涉及权益、优惠、数据对接、官网发布等多个环节。过去每次活动都要运营提需求、研发配参数、测试验链路，一场活动下来周期很长，赶上大促档期更是捉襟见肘。</p>
+      <p>问题的本质不是配置复杂，而是<strong>缺少复用</strong>——上次配好的东西，这次没法直接用。</p>
+
+      <h2>二、我的判断：模板复用 + 五步配置流</h2>
+      <p>我把活动拆解成标准流程，并把常见活动沉淀成模板：</p>
+      <blockquote>模板中心 → 基本信息 → 权益 → 优惠 → 数据对接 → 官网发布</blockquote>
+      <p>运营领用一个模板，就带着预置配置进入向导，改几个参数就能发布。从"一次一配"变成"配置化上线"。</p>
+
+      <h2>三、方案：五步向导与阻断式校验</h2>
+      <h3>模板中心</h3>
+      <p>常见大促场景（新客专享、续费优惠、节日 promotion）沉淀为模板，领用即进入配置向导；"我的活动"里可查看历史活动状态。</p>
+      <h3>五步配置向导</h3>
+      <p>基本信息 → 权益配置 → 优惠规则 → 数据对接 → 官网发布，每步都有校验，配置完整才能进入下一步。</p>
+      <h3>阻断式校验 —— 这套设计的关键</h3>
+      <p>如果 CRM / 客服数据还没对接好，系统会<strong>阻断进入发布环节</strong>，明确提示待对接项。这是配置类平台最容易忽略的点：光让运营能配还不够，得保证配出来的活动在数据层是通的，否则上线就是事故。</p>
+
+      <h2>四、技术决策与风险</h2>
+      <ul>
+        <li><strong>对接项状态看板</strong>：CRM、客服、官网各类对接是否完成，一目了然。</li>
+        <li><strong>发布前强校验</strong>：待办未清不允许发布，把风险拦在线上之前。</li>
+        <li><strong>项目归属中立</strong>：本演示不挂任何公司名，口径保持中性。</li>
+      </ul>
+
+      <h2>五、结果与价值</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">8612</div><div class="lbl">配置活动数</div></div>
+        <div class="metric"><div class="num">12480</div><div class="lbl">上线活动数</div></div>
+        <div class="metric"><div class="num">73.1%</div><div class="lbl">模板复用率</div></div>
+        <div class="metric"><div class="num">T+1</div><div class="lbl">数据时效</div></div>
+      </div>
+      <p>模板复用把运营从重复劳动里解放出来，而阻断式校验保证了"快"不会以"错"为代价——这两件事一起做，配置平台才真正可用。</p>
+      <div class="article-actions">
+        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
+        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=promo" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
+      </div>
+      <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
+    </article>
+
+    <div class="demo-pane" id="demo">
+      <div class="demo-frame-wrap">
+        <div class="bar">
+          <span>🎁 云服务促销活动配置平台 · 在线演示</span>
+          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=promo" target="_blank" rel="noopener">↗ 新窗口打开</a>
+        </div>
+        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=promo" title="🎁 云服务促销活动配置平台演示" loading="lazy"></iframe>
+        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
