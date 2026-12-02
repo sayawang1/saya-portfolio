@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>监管报送规则引擎 · saya</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">saya</div><div class="brand-sub">作品集 · Portfolio</div></div></div>
+    <div class="big-name">saya</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles" class="active"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="index.html#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© saya · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="viewbar">
+      <button class="active" onclick="showView('article')">📖 文章</button>
+      <button onclick="showView('demo')">🚀 在线演示</button>
+    </div>
+
+    <article class="article" id="article">
+      <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
+      <h1>监管报送规则引擎：不做填报工具，做规则引擎</h1>
+      <p class="lede">监管报送最消耗人的不是填表，而是理解条文、判断什么数据算异常。政策一变，填报逻辑就得跟着变。与其做一个更顺手的填报工具，不如把条文变成可配置的校验规则。</p>
+      <hr class="divider">
+      <h2>一、背景：政策变动是常态</h2>
+      <p>金融监管报送有个绕不开的现实：规则来自监管条文，而条文会更新。如果校验逻辑写死在系统里，每次政策调整都要研发改代码、测试、上线——报送窗口却不会等你。</p>
+      <p>更麻烦的是，业务同事其实最懂"什么数据不对"，但他们改不了规则，只能提需求。这是典型的"懂业务的人没有配置权"。</p>
+
+      <h2>二、我的判断：把条文拆成规则，把规则做成配置</h2>
+      <p>核心决策是做一个<strong>规则引擎</strong>而非填报工具：</p>
+      <blockquote>监管条文 → 自动化校验规则 → 可配置生效 → 异常自动识别</blockquote>
+      <p>业务人员可以在界面上维护规则，改动即时生效，不必等研发排期。这一下把"政策更新"从研发项目变成了业务配置。</p>
+
+      <h2>三、方案与系统对接</h2>
+      <h3>规则拆解</h3>
+      <p>把一段监管条文拆成若干可独立校验的规则单元（比如"某字段不能为空""A 值必须大于 B 值""两类数据需勾稽一致"），每条规则可单独启停。</p>
+      <h3>中信登系统对接</h3>
+      <p>完成与中信登系统的数据对接，校验结果回流，异常项可定位到具体记录。</p>
+      <h3>实时反馈</h3>
+      <p>演示里可以现场改规则参数，异常数随之实时变化——让"规则起作用"这件事变得肉眼可见。</p>
+
+      <h2>四、技术决策与风险</h2>
+      <ul>
+        <li><strong>规则版本可追溯</strong>：谁在什么时候改了哪条规则，必须留痕，应对审计。</li>
+        <li><strong>灰度与回滚</strong>：规则变更支持先灰度验证，出问题能快速回滚。</li>
+        <li><strong>边界人工确认</strong>：规则抓不准的模糊地带，标记出来交人工判断，不自动放行。</li>
+      </ul>
+
+      <h2>五、结果与价值</h2>
+      <div class="metric-grid">
+        <div class="metric"><div class="num">配置</div><div class="lbl">政策更新生效</div></div>
+        <div class="metric"><div class="num">实时</div><div class="lbl">异常反馈</div></div>
+        <div class="metric"><div class="num">可追溯</div><div class="lbl">规则变更留痕</div></div>
+        <div class="metric"><div class="num">中信登</div><div class="lbl">系统对接</div></div>
+      </div>
+      <p>最大的价值是<strong>把合规的确定性还给了业务</strong>：政策怎么变，规则就怎么调，报送不再被研发排期卡住，异常也不再靠人海战术去翻。</p>
+      <div class="article-actions">
+        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
+        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=reg" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
+      </div>
+      <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
+    </article>
+
+    <div class="demo-pane" id="demo">
+      <div class="demo-frame-wrap">
+        <div class="bar">
+          <span>🏦 监管报送规则引擎 · 在线演示</span>
+          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=reg" target="_blank" rel="noopener">↗ 新窗口打开</a>
+        </div>
+        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=reg" title="🏦 监管报送规则引擎演示" loading="lazy"></iframe>
+        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
