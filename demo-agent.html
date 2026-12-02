@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 创建活动 · Saya Harbor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body{background:#F1F5F3;}
+  .ag-layout{display:flex;flex-direction:column;gap:14px;}
+  .ag-head{background:#fff;border:1.5px solid #DFE8E2;border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .ag-head h1{font-size:16px;font-weight:800;margin:0;color:#111;}
+  .ag-head .sub{font-size:12.5px;color:#667;margin-top:2px;}
+  .cs-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .mode-badge{font-size:12px;font-weight:800;border-radius:20px;padding:4px 14px;}
+  .mode-real{background:#E3F2EA;color:#1F6B52;border:1px solid #9CCDB9;}
+  .mode-mock{background:#FDF3E3;color:#9A6B15;border:1px solid #EBD3A0;}
+  .tool-btn{border:1.5px solid #C9D8D0;background:#fff;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#222;font-family:inherit;}
+  .tool-btn:hover{border-color:#7FB8A3;}
+  .step-card{background:#fff;border:1.5px solid #DFE8E2;border-radius:14px;padding:18px 22px;}
+  .step-title{font-size:13px;font-weight:800;color:#2E7D62;letter-spacing:1px;margin-bottom:10px;}
+  .input-row{display:flex;gap:10px;margin-top:10px;}
+  .input-row textarea{flex:1;border:1.5px solid #D7E0DA;border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;background:#FBFDFC;color:#111;min-height:64px;resize:vertical;line-height:1.6;}
+  .input-row textarea:focus{outline:none;border-color:#7FB8A3;}
+  .run-btn{border:none;background:#2E7D62;color:#fff;border-radius:12px;padding:11px 26px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;align-self:flex-end;}
+  .run-btn:disabled{opacity:.55;cursor:not-allowed;}
+  .ex-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .ex-chip{border:1.2px solid #D7E0DA;background:#FBFDFC;border-radius:20px;padding:6px 14px;font-size:12.5px;cursor:pointer;color:#334;font-family:inherit;}
+  .ex-chip:hover{border-color:#7FB8A3;background:#EAF4EF;}
+  .trace{display:none;flex-direction:column;gap:10px;}
+  .trace-item{display:flex;gap:12px;align-items:flex-start;background:#FBFDFC;border:1.2px solid #E2EAE5;border-radius:12px;padding:12px 16px;font-size:13.5px;}
+  .trace-item .ic{font-size:18px;}
+  .trace-item b{display:block;font-size:13px;color:#111;margin-bottom:3px;}
+  .trace-item .d{color:#556;line-height:1.6;}
+  .trace-item.ok .st{margin-left:auto;color:#1F6B52;font-weight:800;font-size:12px;white-space:nowrap;}
+  .intent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px;}
+  .intent{background:#FBFDFC;border:1.2px solid #E2EAE5;border-radius:12px;padding:10px 14px;}
+  .intent .k{font-size:11.5px;color:#667;font-weight:700;}
+  .intent .v{font-size:14px;font-weight:800;color:#111;margin-top:4px;}
+  .intent.miss .v{color:#9A6B15;}
+  .intent.miss{border-color:#EBD3A0;background:#FDF9EE;}
+  .draft table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;}
+  .draft td{border:1.2px solid #E2EAE5;padding:9px 12px;}
+  .draft td:first-child{width:130px;background:#FBFDFC;font-weight:700;color:#333;}
+  .draft td input{width:100%;box-sizing:border-box;border:1px solid #D7E0DA;border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:#fff;}
+  .draft td input:focus{outline:none;border-color:#7FB8A3;}
+  .approve-row{display:flex;gap:10px;margin-top:14px;}
+  .ap-btn{border-radius:10px;padding:9px 22px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;}
+  .ap-pass{border:none;background:#2E7D62;color:#fff;}
+  .ap-back{border:1.5px solid #C9D8D0;background:#fff;color:#8A5A15;}
+  .result{display:none;background:#EAF7F1;border:1.5px solid #9CCDB9;border-radius:12px;padding:14px 18px;font-size:13.5px;color:#1F5B46;line-height:1.7;}
+  .disabled-note{display:none;background:#FDF9EE;border:1.2px dashed #E0CE9C;border-radius:12px;padding:12px 18px;font-size:13px;color:#7A6218;line-height:1.6;}
+  .back-link{font-size:13px;color:#2E7D62;text-decoration:none;font-weight:700;}
+  .back-link:hover{text-decoration:underline;}
+  .llm-note{font-size:12px;color:#889;margin-top:8px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">Saya Harbor</div><div class="brand-sub">AI Demo Lab</div></div></div>
+    <div class="big-name">Saya Harbor</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="project-mkt.html" class="active"><span>← 返回文章</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© Saya Harbor · AI Demo Lab · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <a class="back-link" href="project-mkt.html">← 返回「精准营销平台」文章</a>
+    <div class="ag-layout">
+      <div class="ag-head">
+        <div>
+          <h1>🤖 AI 创建活动（Agent）· 在线演示</h1>
+          <div class="sub">自然语言 → 意图识别与任务拆解 → 调用平台工具 → 配置草稿 → 人工审批。AI 只出草稿，不直接写库。</div>
+        </div>
+        <div class="cs-tools">
+          <span id="mode-badge" class="mode-badge mode-mock">规则解析模式</span>
+          <button class="tool-btn" id="btn-setting">🔌 接入真实大模型</button>
+          <button class="tool-btn" id="btn-reset">↺ 重置</button>
+        </div>
+      </div>
+
+      <!-- ① 输入 -->
+      <div class="step-card">
+        <div class="step-title">① 运营输入自然语言需求</div>
+        <div class="input-row">
+          <textarea id="nl-input" placeholder="例：针对 30 天内活跃但近 7 天未登录的用户，推一个 8 折续费券的召回活动，走 App 推送，预算 5 万"></textarea>
+          <button class="run-btn" id="btn-run">开始解析</button>
+        </div>
+        <div class="ex-chips">
+          <button class="ex-chip">针对沉睡 90 天以上的老用户推 88 元代金券召回活动，短信+App推送双渠道，预算 8 万</button>
+          <button class="ex-chip">给近 30 天活跃用户发 8 折续费折扣，走 App 推送，预算 5 万</button>
+          <button class="ex-chip">新注册用户送 7 天会员体验卡，站内弹窗触达</button>
+        </div>
+      </div>
+
+      <!-- ② 意图拆解 -->
+      <div class="step-card">
+        <div class="step-title">② AI 意图识别与任务拆解</div>
+        <div class="trace" id="trace"></div>
+        <div class="intent-grid" id="intent" style="display:none;"></div>
+        <div class="llm-note" id="intent-note"></div>
+      </div>
+
+      <!-- ③ 工具调用 -->
+      <div class="step-card">
+        <div class="step-title">③ 调用营销平台工具（模拟平台接口）</div>
+        <div class="disabled-note" id="tools-empty">等待上方解析完成后，展示 Agent 对平台接口的工具调用轨迹。</div>
+        <div class="trace" id="tools"></div>
+      </div>
+
+      <!-- ④ 草稿与审批 -->
+      <div class="step-card">
+        <div class="step-title">④ 活动配置草稿（可编辑）→ 人工审批</div>
+        <div class="disabled-note" id="draft-empty">解析完成后生成草稿。核心原则：AI 只产出草稿，任何配置必须经人工审批才写库生效。</div>
+        <div class="draft" id="draft" style="display:none;">
+          <table>
+            <tr><td>活动名称</td><td><input id="d-name"></td></tr>
+            <tr><td>活动类型</td><td><input id="d-type"></td></tr>
+            <tr><td>目标客群</td><td><input id="d-aud"></td></tr>
+            <tr><td>权益内容</td><td><input id="d-ben"></td></tr>
+            <tr><td>触达渠道</td><td><input id="d-chan"></td></tr>
+            <tr><td>预算上限</td><td><input id="d-budget"></td></tr>
+            <tr><td>有效期</td><td><input id="d-time"></td></tr>
+          </table>
+          <div class="approve-row">
+            <button class="ap-btn ap-pass" id="btn-pass">✅ 审批通过，写入平台</button>
+            <button class="ap-btn ap-back" id="btn-back">↩ 退回修改</button>
+          </div>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">本演示为个人作品集的非官方模拟产品，平台工具返回为脱敏模拟数据。配置 API Key 后，意图拆解由真实大模型完成（Key 仅存本机浏览器）；未配置时运行内置规则解析。</p>
+  </main>
+</div>
+
+<script src="assets/llm.js"></script>
+<script>
+/* ---------------- 基础 ---------------- */
+var badge = document.getElementById('mode-badge');
+function refreshMode() {
+  if (HarborLLM.isReady()) {
+    badge.className = 'mode-badge mode-real';
+    badge.textContent = '真实大模型 · ' + HarborLLM.load().model;
+  } else {
+    badge.className = 'mode-badge mode-mock';
+    badge.textContent = '规则解析模式';
+  }
+}
+
+var runBtn = document.getElementById('btn-run');
+var nl = document.getElementById('nl-input');
+function setBusy(b) { runBtn.disabled = b; runBtn.textContent = b ? '解析中…' : '开始解析'; }
+
+/* ---------------- 规则解析（降级） ---------------- */
+function mockParse(text) {
+  var r = { name: '', type: '促销活动', audience: '', benefit: '', channel: '', budget: '', time: '2026-12-05 ~ 2026-12-19', missing: [] };
+  if (/沉睡|流失|召回/.test(text)) { r.type = '用户召回'; r.audience = '沉睡 90 天以上老用户'; }
+  else if (/新注册|新用户/.test(text)) { r.type = '新客转化'; r.audience = '注册 7 天内新用户'; }
+  else if (/续费|到期/.test(text)) { r.type = '续费促活'; r.audience = '近 30 天活跃存量用户'; }
+  else { r.type = '促销活动'; r.audience = '全量活跃用户'; r.missing.push('目标客群'); }
+  var m = text.match(/(\d+(\.\d+)?)\s*折/);
+  if (m) r.benefit = m[0] + ' 优惠券';
+  else if (/代金券|满减/.test(text)) { var m2 = text.match(/(\d+)\s*元/); r.benefit = (m2 ? m2[0] : '50') + '元代金券'; }
+  else if (/体验卡|会员/.test(text)) r.benefit = '会员体验卡（7 天）';
+  else { r.benefit = '（未识别，需补充）'; r.missing.push('权益内容'); }
+  var ch = [];
+  if (/短信/.test(text)) ch.push('短信');
+  if (/App推送|推送/.test(text)) ch.push('App 推送');
+  if (/弹窗|站内/.test(text)) ch.push('站内弹窗');
+  if (/公众号/.test(text)) ch.push('公众号模板消息');
+  r.channel = ch.length ? ch.join(' + ') : (r.missing.push('触达渠道'), '（未识别）');
+  var m3 = text.match(/预算\s*(\d+(\.\d+)?)\s*万/);
+  if (m3) r.budget = m3[1] + ' 万元';
+  else { r.budget = '（未识别，需补充）'; r.missing.push('预算上限'); }
+  r.name = r.type + '·' + (r.benefit.split(' ')[0]) + '·演示活动';
+  return r;
+}
+
+/* ---------------- 工具调用轨迹 ---------------- */
+function showTools(intent) {
+  var box = document.getElementById('tools');
+  document.getElementById('tools-empty').style.display = 'none';
+  box.style.display = 'flex';
+  var items = [
+    { ic: '🔍', b: 'GET /api/tags/query — 客群标签接口', d: '查询意图中的客群描述 → 命中标签：<b style="display:inline">' + (intent.audience || '未命中') + '</b>（覆盖约 128.6 万人，模拟数据）' },
+    { ic: '⚙️', b: 'POST /api/rule-engine/validate — 规则引擎校验', d: '权益与预算写入规则引擎，校验通过：折后价高于成本红线、预算未超当月营销池余量（余量 312 万，模拟数据）' },
+    { ic: '🎁', b: 'POST /api/benefit/create — 权益模块建券', d: '创建权益模板草稿：' + (intent.benefit || '-') + '，库存与发放节奏待审批确认' },
+    { ic: '📡', b: 'POST /api/channel/bind — 渠道绑定', d: '绑定触达渠道：' + (intent.channel || '-') + '，文案模板已按渠道规范生成待人工确认' }
+  ];
+  box.innerHTML = items.map(function (x) {
+    return '<div class="trace-item ok"><span class="ic">' + x.ic + '</span><span><b>' + x.b + '</b><span class="d">' + x.d + '</span></span><span class="st">✅ 200 OK</span></div>';
+  }).join('');
+}
+
+/* ---------------- 草稿 ---------------- */
+var lastIntent = null;
+function showDraft(intent) {
+  lastIntent = intent;
+  document.getElementById('draft-empty').style.display = 'none';
+  var d = document.getElementById('draft');
+  d.style.display = 'block';
+  document.getElementById('d-name').value = intent.name;
+  document.getElementById('d-type').value = intent.type;
+  document.getElementById('d-aud').value = intent.audience;
+  document.getElementById('d-ben').value = intent.benefit;
+  document.getElementById('d-chan').value = intent.channel;
+  document.getElementById('d-budget').value = intent.budget;
+  document.getElementById('d-time').value = intent.time;
+  document.getElementById('result').style.display = 'none';
+}
+
+document.getElementById('btn-pass').onclick = function () {
+  var r = document.getElementById('result');
+  r.style.display = 'block';
+  r.innerHTML = '✅ <b>审批通过，配置单已写入平台（模拟）。</b><br>活动编号：DEMO-' + Date.now().toString().slice(-8) + '；当前状态：<b>待排期上线</b>。若有缺失要素（标黄项），平台会要求补齐后才可上线。<br><span style="color:#7A6218">演示提示：真实系统中此步会触发规则引擎落库 + 消息中心排期，AI 全程不直接写库。</span>';
+};
+document.getElementById('btn-back').onclick = function () {
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').style.background = '#FDF9EE';
+  document.getElementById('result').style.borderColor = '#E0CE9C';
+  document.getElementById('result').innerHTML = '↩ <b>草稿已退回运营修改。</b>修改后可再次提交审批。';
+  setTimeout(function () {
+    var r = document.getElementById('result');
+    r.style.display = 'none'; r.style.background = '#EAF7F1'; r.style.borderColor = '#9CCDB9';
+  }, 2200);
+};
+
+/* ---------------- 主流程 ---------------- */
+function runParse() {
+  var text = nl.value.trim();
+  if (!text || runBtn.disabled) return;
+  setBusy(true);
+  var trace = document.getElementById('trace');
+  trace.style.display = 'flex';
+  trace.innerHTML = '<div class="trace-item"><span class="ic">🧠</span><span><b>意图识别与任务拆解</b><span class="d" id="trace-d">分析中…</span></span></div>';
+  document.getElementById('intent').style.display = 'none';
+  document.getElementById('result').style.display = 'none';
+
+  var finish = function (intent, byLLM) {
+    document.getElementById('trace-d').textContent = byLLM
+      ? '已完成（真实大模型）：识别出活动类型、客群、权益、渠道、预算五个要素' + (intent.missing && intent.missing.length ? '；缺失 ' + intent.missing.length + ' 项已标黄，不臆造' : '，要素齐全')
+      : '已完成（规则解析）：基于关键词匹配识别要素' + (intent.missing && intent.missing.length ? '；缺失项标黄' : '');
+    var grid = document.getElementById('intent');
+    grid.style.display = 'grid';
+    var fields = [['活动类型', intent.type], ['目标客群', intent.audience], ['权益内容', intent.benefit], ['触达渠道', intent.channel], ['预算上限', intent.budget]];
+    var miss = intent.missing || [];
+    grid.innerHTML = fields.map(function (f) {
+      var isMiss = miss.some(function (m) { return m === f[0] || f[1].indexOf('未识别') > -1; });
+      return '<div class="intent' + (isMiss ? ' miss' : '') + '"><div class="k">' + f[0] + (isMiss ? ' ⚠ 缺失' : '') + '</div><div class="v">' + f[1] + '</div></div>';
+    }).join('');
+    document.getElementById('intent-note').textContent = byLLM
+      ? '由真实大模型拆解；缺失要素标黄提示运营补充，Agent 不臆造业务参数。'
+      : '当前为规则解析（关键词匹配）。右上角「接入真实大模型」后，复杂语句也能准确拆解。';
+    showTools(intent);
+    showDraft(intent);
+    setBusy(false);
+  };
+
+  if (HarborLLM.isReady()) {
+    var sys = HarborLLM.loadPrompt('harbor_agent_prompt') || [
+      '你是营销平台的 AI 配置助手。运营会用自然语言描述活动需求，你的任务是从中提取结构化要素，输出严格 JSON（不要输出任何其他文字）。',
+      'JSON 格式：{"name":"活动名称(20字内)","type":"活动类型(如 用户召回/新客转化/续费促活/促销活动)","audience":"目标客群描述","benefit":"权益内容","channel":"触达渠道(短信/App推送/站内弹窗等，多个用+连接)","budget":"预算","time":"有效期(默认 2026-12-05 ~ 2026-12-19)","missing":["未能从原文识别的要素名列表"]}',
+      '规则：原文未明确提到的要素放入 missing，不要编造；名称需包含类型与权益关键词。'
+    ].join('\n');
+    HarborLLM.chat({ system: sys, messages: [{ role: 'user', content: text }], temperature: 0.2, maxTokens: 500 })
+      .then(function (txt) {
+        var m = txt.match(/\{[\s\S]*\}/);
+        var intent = JSON.parse(m[0]);
+        ['name','type','audience','benefit','channel','budget','time'].forEach(function (k) { if (!intent[k]) intent[k] = '（未识别，需补充）'; });
+        if (!intent.missing) intent.missing = [];
+        finish(intent, true);
+      })
+      .catch(function (e) {
+        document.getElementById('trace-d').textContent = '真实模型调用失败：' + e.message + '，已降级为规则解析。';
+        setTimeout(function () { finish(mockParse(text), false); }, 500);
+      });
+  } else {
+    setTimeout(function () { finish(mockParse(text), false); }, 600);
+  }
+}
+runBtn.onclick = runParse;
+
+document.querySelectorAll('.ex-chip').forEach(function (b) {
+  b.onclick = function () { nl.value = b.textContent; };
+});
+
+document.getElementById('btn-setting').onclick = function () {
+  HarborLLM.openPanel(function () { refreshMode(); }, {
+    promptField: true,
+    prompt: HarborLLM.loadPrompt('harbor_agent_prompt') || [
+      '你是营销平台的 AI 配置助手。运营会用自然语言描述活动需求，你的任务是从中提取结构化要素，输出严格 JSON（不要输出任何其他文字）。',
+      'JSON 格式：{"name":"活动名称(20字内)","type":"活动类型","audience":"目标客群","benefit":"权益内容","channel":"触达渠道","budget":"预算","time":"有效期","missing":["未能识别的要素"]}',
+      '规则：原文未明确提到的要素放入 missing，不要编造。'
+    ].join('\n'),
+    promptStore: 'harbor_agent_prompt',
+    promptHint: '定义意图拆解的输出 JSON 结构与规则，改这里即可调节 Agent 行为。'
+  });
+};
+document.getElementById('btn-reset').onclick = function () {
+  nl.value = '';
+  document.getElementById('trace').style.display = 'none';
+  document.getElementById('trace').innerHTML = '';
+  document.getElementById('intent').style.display = 'none';
+  document.getElementById('intent-note').textContent = '';
+  document.getElementById('tools').style.display = 'none';
+  document.getElementById('tools').innerHTML = '';
+  document.getElementById('tools-empty').style.display = 'block';
+  document.getElementById('draft').style.display = 'none';
+  document.getElementById('draft-empty').style.display = 'block';
+  document.getElementById('result').style.display = 'none';
+};
+
+refreshMode();
+</script>
+</body>
+</html>
