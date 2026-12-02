@@ -26,10 +26,6 @@
   </aside>
 
   <main class="main">
-    <div class="viewbar">
-      <button class="active" onclick="showView('article')">📖 文章</button>
-      <button onclick="showView('demo')">🚀 在线演示</button>
-    </div>
 
     <article class="article" id="article">
       <div class="crumb"><a href="index.html">首页</a> / 项目 / 2026/12/02</div>
@@ -76,25 +72,13 @@
       </div>
       <p>配置化解决了"快"，AI 创建解决了"省"，而人工审核守住了"稳"——三者凑齐，营销平台才敢让 AI 真正进场。</p>
       <div class="article-actions">
-        <button class="btn btn-primary" onclick="showView('demo')">🚀 去在线演示</button>
+        <a class="btn btn-primary" href="demo-agent.html" target="_blank" rel="noopener">🚀 打开在线演示</a>
         <a class="btn" href="https://github.com/sayawang1/portfolio" target="_blank" rel="noopener">↗ 查看源码（GitHub）</a>
-        <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=mkt" target="_blank" rel="noopener">↗ 新窗口打开演示</a>
       </div>
       <p class="note">本项目基于真实项目经验还原，数据为脱敏示例，交互原型由本人借助 AI 编程工具实现，非官方产品。</p>
     </article>
 
-    <div class="demo-pane" id="demo">
-      <div class="demo-frame-wrap">
-        <div class="bar">
-          <span>🎯 精准营销平台 · 在线演示</span>
-          <a class="btn" href="https://saya-pm-portfolio.streamlit.app/?goto=mkt" target="_blank" rel="noopener">↗ 新窗口打开</a>
-        </div>
-        <iframe data-src="https://saya-pm-portfolio.streamlit.app/?goto=mkt" title="🎯 精准营销平台演示" loading="lazy"></iframe>
-        <p class="demo-fallback">若演示区空白，多半是对方站点拒绝嵌入——点「新窗口打开」即可，功能完全一致。</p>
-      </div>
-    </div>
-  </main>
+    </main>
 </div>
-<script src="assets/app.js"></script>
 </body>
 </html>
