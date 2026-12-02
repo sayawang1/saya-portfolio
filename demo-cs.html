@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能客服在线演示 · Saya Harbor</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body{background:#F1F5F3;}
+  .cs-layout{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 40px);}
+  .cs-head{background:#fff;border:1.5px solid #DFE8E2;border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .cs-head h1{font-size:16px;font-weight:800;margin:0;color:#111;}
+  .cs-head .sub{font-size:12.5px;color:#667;margin-top:2px;}
+  .cs-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .mode-badge{font-size:12px;font-weight:800;border-radius:20px;padding:4px 14px;}
+  .mode-real{background:#E3F2EA;color:#1F6B52;border:1px solid #9CCDB9;}
+  .mode-mock{background:#FDF3E3;color:#9A6B15;border:1px solid #EBD3A0;}
+  .tool-btn{border:1.5px solid #C9D8D0;background:#fff;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#222;font-family:inherit;}
+  .tool-btn:hover{border-color:#7FB8A3;}
+  .chat-card{background:#fff;border:1.5px solid #DFE8E2;border-radius:14px;flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:420px;}
+  .chat-scroll{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:12px;background:#FBFDFC;}
+  .msg{max-width:78%;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word;}
+  .msg.user{align-self:flex-end;background:#2E7D62;color:#fff;border-bottom-right-radius:4px;}
+  .msg.bot{align-self:flex-start;background:#fff;border:1.5px solid #E2EAE5;color:#1a1a1a;border-bottom-left-radius:4px;}
+  .msg.bot.error{background:#FDECEC;border-color:#EFC4C4;color:#8A3B3B;}
+  .msg .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:12px;padding:1px 8px;margin-bottom:6px;letter-spacing:.5px;}
+  .msg .tag.llm{background:#E3F2EA;color:#1F6B52;}
+  .msg .tag.mock{background:#FDF3E3;color:#9A6B15;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 0;background:#fff;}
+  .chip-q{border:1.2px solid #D7E0DA;background:#FBFDFC;border-radius:20px;padding:6px 14px;font-size:12.5px;cursor:pointer;color:#334;font-family:inherit;}
+  .chip-q:hover{border-color:#7FB8A3;background:#EAF4EF;}
+  .input-row{display:flex;gap:10px;padding:14px 22px 18px;background:#fff;}
+  .input-row input{flex:1;border:1.5px solid #D7E0DA;border-radius:12px;padding:11px 16px;font-size:14px;font-family:inherit;background:#FBFDFC;color:#111;}
+  .input-row input:focus{outline:none;border-color:#7FB8A3;}
+  .send-btn{border:none;background:#2E7D62;color:#fff;border-radius:12px;padding:11px 26px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;}
+  .send-btn:disabled{opacity:.55;cursor:not-allowed;}
+  .typing{align-self:flex-start;color:#7a8a80;font-size:13px;padding:8px 14px;background:#fff;border:1.5px solid #E2EAE5;border-radius:14px;}
+  .typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9bb; margin-right:4px;animation:bl 1.2s infinite;}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .back-link{font-size:13px;color:#2E7D62;text-decoration:none;font-weight:700;}
+  .back-link:hover{text-decoration:underline;}
+  @media (max-width:760px){ .msg{max-width:92%;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="brand-row"><div class="brand-logo">S</div><div><div class="brand-name">Saya Harbor</div><div class="brand-sub">AI Demo Lab</div></div></div>
+    <div class="big-name">Saya Harbor</div>
+    <div class="role-chips"><span class="chip chip-blue">🖥 平台产品经理</span><span class="chip chip-blue">🤖 AI 产品经理</span></div>
+    <div class="role-chips" style="margin-top:2px;"><span class="chip">📖 看书</span><span class="chip">🌍 全球旅游</span><span class="chip">🤿 潜水</span><span class="chip">📷 摄影</span></div>
+    <nav class="menu">
+      <a href="index.html"><span>🏠 首页</span></a>
+      <a href="index.html#articles"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="project-cs.html" class="active"><span>← 返回文章</span></a>
+    </nav>
+    <div class="side-bottom">
+      <hr class="side-divider"><div class="side-label">联系 / 关注</div>
+      <div class="contact-box"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a></div></div>
+      <div class="side-footer">© Saya Harbor · AI Demo Lab · 非官方产品 · 数据已脱敏</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <a class="back-link" href="project-cs.html">← 返回「智能客服与坐席辅助系统」文章</a>
+    <div class="cs-layout">
+      <div class="cs-head">
+        <div>
+          <h1>🤖 云服务智能客服 · 在线演示</h1>
+          <div class="sub">场景：ECS 服务器 / 续费账单 / 备案 / 退款转人工 —— 规则引擎 + 大模型双链路</div>
+        </div>
+        <div class="cs-tools">
+          <span id="mode-badge" class="mode-badge mode-mock">规则模拟模式</span>
+          <button class="tool-btn" id="btn-setting">🔌 接入真实大模型</button>
+          <button class="tool-btn" id="btn-clear">🗑 清空对话</button>
+        </div>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-scroll" id="chat-scroll"></div>
+        <div class="chips" id="quick-chips"></div>
+        <div class="input-row">
+          <input id="chat-input" placeholder="输入你的问题，例如：ECS 续费怎么开发票？" autocomplete="off">
+          <button class="send-btn" id="btn-send">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">本演示为个人作品集的非官方模拟产品，数据为脱敏示例。配置 API Key 后调用真实大模型（Key 仅存本机浏览器）；未配置时运行内置规则引擎模拟。</p>
+  </main>
+</div>
+
+<script src="assets/llm.js"></script>
+<script>
+/* ---------------- 基础 ---------------- */
+var DEFAULT_PROMPT = [
+  '你是「Saya Harbor 云服务」的智能客服，负责解答：ECS 云服务器、续费与账单、发票、网站备案、退款等业务。',
+  '要求：',
+  '1. 回答简洁专业，中文，不超过 150 字；',
+  '2. 涉及具体价格时说明“以官网实时价格为准”；',
+  '3. 遇到投诉、复杂故障、账号安全问题，先安抚并建议提交工单或转人工；',
+  '4. 你是演示环境的助手，非官方产品，不要编造具体订单信息，如用户询问具体订单请引导查询订单中心。'
+].join('\n');
+var PROMPT_STORE = 'harbor_cs_prompt';
+
+var scrollBox = document.getElementById('chat-scroll');
+var input = document.getElementById('chat-input');
+var sendBtn = document.getElementById('btn-send');
+var badge = document.getElementById('mode-badge');
+var history = [];   // [{role, content}]
+
+var QUICK = ['ECS 服务器怎么选配置？', '续费比新购贵吗？', '怎么开发票？', '备案要多久？', '我要投诉，转人工'];
+
+function addMsg(role, text, tagType) {
+  var div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'bot' + (tagType === 'error' ? ' error' : ''));
+  if (role === 'bot' && tagType && tagType !== 'error') {
+    var t = document.createElement('span');
+    t.className = 'tag ' + tagType;
+    t.textContent = tagType === 'llm' ? '真实大模型' : '规则模拟';
+    div.appendChild(t);
+    div.appendChild(document.createElement('br'));
+  }
+  div.appendChild(document.createTextNode(text));
+  scrollBox.appendChild(div);
+  scrollBox.scrollTop = scrollBox.scrollHeight;
+}
+
+function refreshMode() {
+  if (HarborLLM.isReady()) {
+    badge.className = 'mode-badge mode-real';
+    badge.textContent = '真实大模型 · ' + HarborLLM.load().model;
+  } else {
+    badge.className = 'mode-badge mode-mock';
+    badge.textContent = '规则模拟模式';
+  }
+}
+
+function setBusy(b) {
+  sendBtn.disabled = b;
+  input.disabled = b;
+}
+
+/* ---------------- 规则模拟引擎 ---------------- */
+var RULES = [
+  { k: ['选配置', '配置', '机型', '买什么'], a: '选 ECS 配置推荐三步走：① 估业务负载（网站 2核4G 起步，数据库 4核8G 起步）；② 选地域（就近原则，国内业务选离用户近的地域）；③ 计费方式（长期用包年包月更省，弹性业务用按量付费）。具体价格以官网实时价格为准。需要我按你的业务场景细聊吗？' },
+  { k: ['续费', '贵', '价格', '优惠'], a: '续费与新购价格一致，但有两类优惠可以关注：① 续费前查看控制台的代金券与折扣券；② 到期前 7 天内续费常有专属折扣活动。建议开启自动续费避免业务中断。具体价格以官网实时价格为准。' },
+  { k: ['发票', '开票'], a: '开发票路径：控制台 → 费用中心 → 发票管理 → 申请开票。支持增值税普通发票/专用发票，包年包月订单支持按订单或按月汇总开票，一般 1-3 个工作日开出。专票需要提前维护抬头资质。' },
+  { k: ['备案', '域名', 'icp'], a: '网站备案流程：① 准备营业执照/身份证 + 域名证书；② 在备案系统填写主体与网站信息；③ 按提示完成核验（部分省份需幕布照/人脸识别）；④ 提交管局审核，一般 1-20 个工作日。期间网站需不可访问。有具体省份我可以说明差异。' },
+  { k: ['投诉', '人工', '态度', '不行', '差'], a: '非常抱歉给您带来了不好的体验，我理解您的心情🙏 已为您标记加急处理：您可以在这里描述具体问题，或直接说「转人工」，我会为您创建高优先级工单，人工坐席会在 5 分钟内接入。' },
+  { k: ['退款', '退订', '退钱'], a: '退款规则：① 包年包月实例支持五天无理由退款（每个生命周期 1 次）；② 超过 5 天按剩余时长折算退费；③ 按量付费实例不涉及退款，直接释放停止计费即可。退款一般 1-5 个工作日原路退回。需要我帮你查退款政策细节吗？' },
+  { k: ['工单', '转人工', '找客服'], a: '已为您创建人工工单📊 工单编号：DEMO-20261202-XXXX（演示数据）。人工坐席 5 分钟内接入，服务时间 9:00-21:00。当前排队 0 人。您也可以继续描述问题，我先帮您预整理故障信息，提高接入效率。' },
+  { k: ['你好', '在吗', 'hi', 'hello'], a: '您好！我是 Saya Harbor 云服务智能客服（演示环境）。可以帮您解答 ECS 选型、续费账单、发票、备案、退款等问题。请问有什么可以帮您？' }
+];
+function mockReply(q) {
+  var hit = null;
+  for (var i = 0; i < RULES.length; i++) {
+    for (var j = 0; j < RULES[i].k.length; j++) {
+      if (q.indexOf(RULES[i].k[j]) > -1) { hit = RULES[i]; break; }
+    }
+    if (hit) break;
+  }
+  return hit ? hit.a : '这个问题我先记录下来了。演示环境的规则引擎覆盖有限，我可以解答：ECS 选型、续费与账单、开发票、备案流程、退款政策、转人工工单。换个问题试试，或在右上角接入真实大模型获得完整回答能力。';
+}
+
+/* ---------------- 发送 ---------------- */
+function send(text) {
+  var q = (text || input.value).trim();
+  if (!q || sendBtn.disabled) return;
+  addMsg('user', q);
+  input.value = '';
+  history.push({ role: 'user', content: q });
+
+  var typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.innerHTML = '<i></i><i></i><i></i> 处理中';
+  scrollBox.appendChild(typing);
+  scrollBox.scrollTop = scrollBox.scrollHeight;
+  setBusy(true);
+
+  var done = function () { if (typing.parentNode) typing.parentNode.removeChild(typing); setBusy(false); input.focus(); };
+  var fallback = function (errMsg) {
+    done();
+    addMsg('bot', mockReply(q), 'mock');
+    history.push({ role: 'assistant', content: '(规则模拟回复)' });
+    if (HarborLLM.isReady()) {
+      addMsg('bot', '⚠️ 刚才真实模型调用失败：' + errMsg + '\n已自动降级为规则模拟。可在「接入真实大模型」里检查配置。', 'error');
+    }
+  };
+
+  if (HarborLLM.isReady()) {
+    var prompt = HarborLLM.loadPrompt(PROMPT_STORE) || DEFAULT_PROMPT;
+    HarborLLM.chat({ system: prompt, messages: history.slice(-12), temperature: 0.6 })
+      .then(function (txt) {
+        done();
+        addMsg('bot', txt, 'llm');
+        history.push({ role: 'assistant', content: txt });
+      })
+      .catch(function (e) { fallback(e.message); });
+  } else {
+    setTimeout(function () {
+      done();
+      addMsg('bot', mockReply(q), 'mock');
+      history.push({ role: 'assistant', content: '(规则模拟回复)' });
+    }, 450 + Math.random() * 500);
+  }
+}
+
+sendBtn.onclick = function () { send(); };
+input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+
+/* 快捷问题 */
+var chipBox = document.getElementById('quick-chips');
+QUICK.forEach(function (q) {
+  var b = document.createElement('button');
+  b.className = 'chip-q';
+  b.textContent = q;
+  b.onclick = function () { send(q); };
+  chipBox.appendChild(b);
+});
+
+/* 设置面板 */
+document.getElementById('btn-setting').onclick = function () {
+  HarborLLM.openPanel(function () {
+    refreshMode();
+    addMsg('bot', HarborLLM.isReady() ? '✅ 已接入真实大模型（' + HarborLLM.load().model + '），继续提问即可体验真实调用。' : '已清除真实模型配置，回到规则模拟模式。', HarborLLM.isReady() ? 'llm' : 'mock');
+  }, { promptField: true, prompt: HarborLLM.loadPrompt(PROMPT_STORE) || DEFAULT_PROMPT, promptStore: PROMPT_STORE, promptHint: '定义客服的角色、业务范围与回答风格，保存后立即生效。' });
+};
+document.getElementById('btn-clear').onclick = function () {
+  scrollBox.innerHTML = '';
+  history = [];
+  greet();
+};
+
+function greet() {
+  addMsg('bot', '您好！我是 Saya Harbor 云服务智能客服（演示环境）。\n可以解答：ECS 选型 / 续费账单 / 发票 / 备案 / 退款 / 转人工。\n右上角「接入真实大模型」填入 API Key，即可从规则模拟切换为真实大模型回答。', HarborLLM.isReady() ? 'llm' : 'mock');
+}
+refreshMode();
+greet();
+</script>
+</body>
+</html>
