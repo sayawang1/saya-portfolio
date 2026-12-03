@@ -6,6 +6,12 @@
 <title>Saya Harbor · AI Demo Lab</title>
 <meta name="description" content="Saya Harbor · AI Demo Lab：推荐策略、智能客服、精准营销、监管报送、促销活动配置平台。">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+  .sec-title{display:flex;align-items:baseline;gap:10px;margin:34px 0 16px;font-size:17px;font-weight:800;color:#111;}
+  .sec-title .cnt{font-size:12.5px;font-weight:700;color:#7a8a80;background:#EAF1ED;border-radius:20px;padding:2px 12px;}
+  .empty-card{background:#fff;border:1.5px dashed #C9D8D0;border-radius:14px;padding:26px 24px;text-align:center;color:#7a8a80;font-size:13.5px;line-height:1.8;}
+  .empty-card b{color:#334;font-size:14.5px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -34,7 +40,7 @@
 
     <nav class="menu">
       <a href="index.html" class="active"><span>🏠 首页</span></a>
-      <a href="#articles"><span>📝 文章</span><span class="count">5 篇</span></a>
+      <a href="#articles"><span>📝 文章</span></a>
       <a href="#projects"><span>🗂 项目</span><span class="count">5 个</span></a>
     </nav>
 
@@ -48,7 +54,6 @@
           <a class="contact-value" href="mailto:saya_jing@163.com">saya_jing@163.com</a>
         </div>
       </div>
-      <div class="side-footer">© Saya Harbor · AI Demo Lab · 非官方产品 · 数据已脱敏</div>
     </div>
   </aside>
 
@@ -61,11 +66,13 @@
           <h2>最近记录</h2>
           <p>产品作品集 · 5 个可在线交互的演示项目</p>
         </div>
-        <div class="badge"><b>Beta</b> · 2026/12/02 更新</div>
+        <div class="badge"><b>Beta</b> · 2026/12/03 更新</div>
       </div>
     </section>
 
-    <div class="card-list" id="projects">
+    <!-- ===== 项目 ===== -->
+    <h3 class="sec-title" id="projects">🗂 项目 <span class="cnt">5 个</span></h3>
+    <div class="card-list">
 
       <!-- 项目1 -->
       <a class="pcard" href="project-reco.html">
@@ -124,8 +131,11 @@
 
     </div>
 
-    <div class="note" style="margin-top:22px;text-align:center;">
-      本站为个人作品集，所有项目基于真实项目经验还原、数据脱敏，交互原型由本人借助 AI 编程工具实现，非官方产品。
+    <!-- ===== 文章 ===== -->
+    <h3 class="sec-title" id="articles">📝 文章</h3>
+    <div class="empty-card">
+      <b>文章陆续更新中</b><br>
+      关于 AI 产品方法论、Agent 落地与平台化思路的思考与实践。
     </div>
   </main>
 </div>
